@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Cursos Jaqueline Xavier</title>
+  <meta name="description" content="Instituição dedicada à qualificação profissional em micropigmentação, com cursos para iniciantes e profissionais que desejam se destacar no mercado da beleza." />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-soft: #141419;
+      --card: rgba(255,255,255,0.04);
+      --line: rgba(212, 175, 55, 0.18);
+      --gold: #d4af37;
+      --gold-2: #f2d77d;
+      --text: #f5f2ea;
+      --muted: #c8c0ad;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(212,175,55,.14), transparent 28%),
+        radial-gradient(circle at left center, rgba(212,175,55,.08), transparent 22%),
+        linear-gradient(180deg, #0a0a0c 0%, #101014 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,12,0.72);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f2d77d 0%, #b88a17 100%);
+      color: #111;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(212,175,55,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: .25s ease;
+      font-weight: 600;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      color: #101010;
+      border: none;
+      box-shadow: 0 12px 28px rgba(212,175,55,.22);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .section-card,
+    .course-card,
+    .benefit,
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: rgba(212,175,55,.10);
+      border: 1px solid rgba(212,175,55,.18);
+      color: var(--gold-2);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { margin: 0 0 14px; line-height: 1.12; }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      max-width: 11ch;
+    }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); }
+    h3 { font-size: 1.16rem; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 60ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold-2);
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100%;
+    }
+
+    .hero-card ul,
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .hero-card li,
+    .bullet-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      color: var(--muted);
+    }
+
+    .hero-card li:last-child,
+    .bullet-list li:last-child { border-bottom: 0; }
+
+    .hero-card li strong,
+    .bullet-list li strong { color: var(--text); }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      max-width: 58ch;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .section-card {
+      padding: 30px;
+    }
+
+    .mission-grid,
+    .benefits-grid,
+    .contact-grid,
+    .courses-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mission-grid {
+      grid-template-columns: 1.1fr .9fr;
+      align-items: start;
+    }
+
+    .courses-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .course-card {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .9;
+    }
+
+    .course-card p,
+    .section-card p,
+    .benefit p,
+    .contact-card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .benefits-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .benefit {
+      padding: 24px;
+    }
+
+    .benefit-number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(212,175,55,.12);
+      color: var(--gold-2);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .contact-card {
+      padding: 22px;
+    }
+
+    .contact-card span {
+      display: block;
+      color: var(--gold-2);
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .impact {
+      text-align: center;
+      padding: 34px;
+      background: linear-gradient(180deg, rgba(212,175,55,.10), rgba(255,255,255,.03));
+      border: 1px solid rgba(212,175,55,.18);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .impact p {
+      max-width: 70ch;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: #9d9888;
+      font-size: .93rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .mission-grid,
+      .courses-grid,
+      .benefits-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .section-card,
+      .impact {
+        padding: 24px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 34px; }
+      .nav { gap: 12px; }
+      .brand { font-size: .96rem; }
+      .btn { width: 100%; }
+      .hero-actions { flex-direction: column; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <div class="brand-badge">JX</div>
+        <div>Instituto Cursos Jaqueline Xavier</div>
+      </a>
+      <nav class="nav-links">
+        <a href="#missao">Missão</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Qualificação profissional em micropigmentação</span>
+          <h1>Transforme talento em carreira.</h1>
+          <p class="lead">
+            O Instituto Cursos Jaqueline Xavier é uma instituição dedicada a transformar vidas por meio da qualificação profissional em micropigmentação. Nosso objetivo é capacitar alunos para se tornarem profissionais de destaque no mercado da beleza.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contato">Entrar em contato</a>
+            <a class="btn btn-secondary" href="#cursos">Ver cursos oferecidos</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>Excelência</strong><span>Formação técnica e artística</span></div>
+            <div class="stat"><strong>Suporte</strong><span>Acompanhamento contínuo ao aluno</span></div>
+            <div class="stat"><strong>Mercado</strong><span>Preparação para crescer na área da beleza</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Destaques do instituto</h3>
+          <ul>
+            <li><strong>Cursos completos</strong> para iniciantes e profissionais que desejam aprimorar suas habilidades.</li>
+            <li><strong>Instrutores experientes</strong> liderados por Jaqueline Xavier, referência na área.</li>
+            <li><strong>Certificação profissional</strong> que fortalece a credibilidade no mercado.</li>
+            <li><strong>Estrutura inovadora</strong> com tecnologia e materiais de alta qualidade.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="missao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Nossa essência</span>
+            <h2>Missão do Instituto</h2>
+          </div>
+          <p>Educação de excelência para desenvolver habilidades técnicas e artísticas que geram independência financeira, autoridade e crescimento profissional.</p>
+        </div>
+
+        <div class="section-card mission-grid">
+          <div>
+            <p>
+              A missão do Instituto é proporcionar educação de excelência em micropigmentação, ajudando os alunos a desenvolver habilidades técnicas e artísticas necessárias para se destacarem na indústria.
+            </p>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Qualificação profissional</strong> como base para o sucesso pessoal e financeiro.</li>
+            <li><strong>Ferramentas e conhecimento</strong> para acelerar o desenvolvimento dos alunos.</li>
+            <li><strong>Compromisso com resultados</strong> e evolução contínua na carreira.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="cursos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Formações disponíveis</span>
+            <h2>Cursos oferecidos</h2>
+          </div>
+          <p>Uma estrutura pensada para atender desde quem está começando até profissionais que buscam atualização e especialização.</p>
+        </div>
+
+        <div class="courses-grid">
+          <article class="course-card">
+            <h3>Micropigmentação de Sobrancelhas</h3>
+            <p>Técnicas de fio a fio, shadow e misturadas para criar sobrancelhas naturais, harmônicas e personalizadas.</p>
+          </article>
+          <article class="course-card">
+            <h3>Micropigmentação de Lábios</h3>
+            <p>Técnicas para realçar a beleza natural dos lábios, corrigir assimetrias e proporcionar um aspecto saudável e vibrante.</p>
+          </article>
+          <article class="course-card">
+            <h3>Micropigmentação de Olhos</h3>
+            <p>Delineados permanentes para realçar a expressão dos olhos, com abordagens para diferentes estilos e preferências.</p>
+          </article>
+          <article class="course-card">
+            <h3>Técnicas Avançadas</h3>
+            <p>Especialização para profissionais que desejam acompanhar tendências, dominar novas tecnologias e evoluir no mercado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instrutores">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Equipe</span>
+            <h2>Nossos instrutores</h2>
+          </div>
+          <p>Conhecimento técnico, experiência prática e acompanhamento próximo para acelerar o aprendizado.</p>
+        </div>
+
+        <div class="section-card">
+          <p>
+            O instituto conta com uma equipe de instrutores altamente qualificados e experientes, liderados por Jaqueline Xavier, renomada especialista em micropigmentação. A proposta é oferecer um ambiente de aprendizado enriquecedor, estimulante e voltado para a prática profissional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Diferenciais</span>
+            <h2>Benefícios de estudar conosco</h2>
+          </div>
+          <p>Mais do que um curso, uma formação pensada para gerar confiança, autoridade e oportunidade real de crescimento.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit">
+            <div class="benefit-number">01</div>
+            <h3>Certificação profissional</h3>
+            <p>Ao concluir os cursos, os alunos recebem certificação reconhecida no mercado, ampliando a credibilidade e as oportunidades de trabalho.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-number">02</div>
+            <h3>Apoio contínuo</h3>
+            <p>Suporte mesmo após a conclusão dos cursos, para manter os profissionais atualizados com as melhores práticas e tendências.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-number">03</div>
+            <h3>Ambiente inovador</h3>
+            <p>Instalações com tecnologia de ponta e materiais de alta qualidade para uma experiência de aprendizado completa e prática.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="impact">
+          <span class="eyebrow">Impacto</span>
+          <h2>Formação que transforma vidas</h2>
+          <p>
+            O Instituto Cursos Jaqueline Xavier se orgulha de ser um agente de mudança na vida de muitas pessoas, ajudando alunos a conquistar independência financeira e a realizar o sonho de se tornarem profissionais respeitados na área de micropigmentação.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Próximo passo</span>
+            <h2>Entre em contato</h2>
+          </div>
+          <p>Se você busca se destacar no mercado da beleza, este é o momento de dar o próximo passo na sua formação.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a class="contact-card" href="#">
+            <span>WhatsApp</span>
+            <h3>Atendimento rápido</h3>
+            <p>Canal ideal para tirar dúvidas e receber informações sobre turmas e matrículas.</p>
+          </a>
+          <a class="contact-card" href="#">
+            <span>Instagram</span>
+            <h3>Presença digital</h3>
+            <p>Acompanhe novidades, conteúdos e bastidores do instituto nas redes sociais.</p>
+          </a>
+          <a class="contact-card" href="#">
+            <span>Agendamento</span>
+            <h3>Organize sua visita</h3>
+            <p>Facilidade para agendar atendimento e conhecer melhor a proposta de ensino.</p>
+          </a>
+          <a class="contact-card" href="#">
+            <span>Localização</span>
+            <h3>Venha nos conhecer</h3>
+            <p>Informações para facilitar o seu acesso e aproximar você do seu próximo passo profissional.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Página reformulada com visual mais moderno, estrutura mais clara e melhor leitura em desktop e mobile.
+    </div>
+  </footer>
+</body>
+</html>
